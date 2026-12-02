@@ -62,3 +62,4 @@ test/colorization/
 .spyproject/
 *.swp
 .env
+.gradio/
