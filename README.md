@@ -7,6 +7,8 @@
 [![rembg](https://img.shields.io/badge/rembg-2.x-purple)](https://github.com/danielgatis/rembg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+> **🌐 语言 Language**: [简体中文](#) · [English](README_EN.md)
+
 ### 🚀 立即可视化测试
 
 | 方式 | 难度 | 特点 | 一键启动 |
