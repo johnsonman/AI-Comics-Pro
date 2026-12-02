@@ -7,13 +7,13 @@
 [![rembg](https://img.shields.io/badge/rembg-2.x-purple)](https://github.com/danielgatis/rembg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-### 🚀 立即在线测试
+### 🚀 立即可视化测试
 
-| 平台 | 特点 | 链接 |
-|:---|:---|:---|
-| **Google Colab** | 零配置，Google 账号即可，免费 GPU T4 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/johnsonman/AI-Comics-Pro/blob/main/colab_quickstart.ipynb) |
-| **Hugging Face Spaces** | 永久在线，免费 GPU T4 | *(待部署)* ⬇️ 下方有完整部署指南 |
-| **本地 Web UI** | `python webui.py` → http://localhost:7860 | [🖥️ 见下方](#-方式一web-ui推荐) |
+| 方式 | 难度 | 特点 | 一键启动 |
+|:---|:---|:---|:---|
+| **🖥️ 本地 Web UI** | ⭐ | 双击 .bat，浏览器打开 http://localhost:7860 | `start_webui.bat` |
+| **📓 Google Colab** | ⭐ | 零配置，Google 账号即可，免费 GPU | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/johnsonman/AI-Comics-Pro/blob/main/colab_quickstart.ipynb) |
+| **🤗 Hugging Face Spaces** | ⭐⭐ | 永久在线，免费 GPU，需 HF token | 见下方部署指南 |
 
 Pipeline 架构：**分镜检测 → 双模型抠图 → 形态学补洞 → GAN 二次抠图 → 连通域拆人 → 单独上色 → 合成**
 
@@ -137,6 +137,7 @@ MangaColorizator（PyTorch GAN, [networks/generator.zip](networks/generator.zip)
 ```
 AI Cartoon Pro/
 ├── webui.py                  # 🖥️ Gradio Web UI（浏览器交互）
+├── start_webui.bat           # 🚀 Windows 一键启动脚本（双击即用）
 ├── character_extract_colorize.py   # 🧠 核心管线（四重补全 + 上色）
 ├── character_colorizer.py    # 备选 OpenCV 版提取 + 上色工具
 ├── colorizator.py            # MangaColorizator GAN 封装
@@ -186,12 +187,29 @@ MangaColorizator 权重需手动放置：
 # Cartoon maskrcnn/mask_rcnn_coco.h5
 ```
 
-### 方式一：Web UI（推荐）
+### 方式一：Web UI（推荐 ⭐ 可视化测试）
 
+**Windows 用户 — 最简单，双击就行：**
+```
+👉 双击 start_webui.bat
+👉 浏览器自动打开 http://localhost:7860
+👉 上传任意黑白漫画页 → 点击 🚀 开始处理
+👉 查看 Gallery 中 8–12 张端到端可视化结果
+```
+
+**或者命令行：**
 ```bash
 python webui.py --port 7860
 # 打开浏览器访问 http://localhost:7860
 # 上传漫画 → 等约 30–90 秒（CPU）→ 查看 Gallery
+# 关闭终端窗口即可停止
+```
+
+**Gallery 输出：**
+```
+① 原始漫画        ② 分镜检测          ③ 人物提取 + Mask
+④-{N} 独立人物    ⑤ 整页 GAN 上色     ⑥-{N} 上色人物
+⑦ 仅人物上色      ⑧ 最终合成（最鲜艳）
 ```
 
 ### 方式二：CLI 批量处理
