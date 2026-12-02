@@ -1,0 +1,15 @@
+# HF Spaces 配置 — AI Comics Pro
+# 自动从 GitHub 同步部署
+# hardware: T4 (免费 GPU) 或 CPU-basic
+
+title: AI Comics Pro
+emoji: 🎨
+colorFrom: red
+colorTo: blue
+sdk: gradio
+sdk_version: "4.44.0"
+app_file: spaces/app.py
+requirements_file: spaces/requirements.txt
+pinned: false
+license: mit
+# hardware: t4  # 取消注释使用 T4 GPU (需申请 free GPU)

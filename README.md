@@ -7,6 +7,14 @@
 [![rembg](https://img.shields.io/badge/rembg-2.x-purple)](https://github.com/danielgatis/rembg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+### 🚀 立即在线测试
+
+| 平台 | 特点 | 链接 |
+|:---|:---|:---|
+| **Google Colab** | 零配置，Google 账号即可，免费 GPU T4 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/johnsonman/AI-Comics-Pro/blob/main/colab_quickstart.ipynb) |
+| **Hugging Face Spaces** | 永久在线，免费 GPU T4 | *(待部署)* ⬇️ 下方有完整部署指南 |
+| **本地 Web UI** | `python webui.py` → http://localhost:7860 | [🖥️ 见下方](#-方式一web-ui推荐) |
+
 Pipeline 架构：**分镜检测 → 双模型抠图 → 形态学补洞 → GAN 二次抠图 → 连通域拆人 → 单独上色 → 合成**
 
 ```
@@ -223,6 +231,50 @@ panels  = detector.detect(image_bgr)
 chars   = extractor.extract_from_panels(image_bgr, panels)
 results = colorizer.colorize(...)
 ```
+
+### 方式四：Hugging Face Spaces（永久免费在线）
+
+**一键部署**：
+
+```bash
+# 1. 安装 HF CLI + 登录
+pip install huggingface_hub
+huggingface-cli login        # 从 https://huggingface.co/settings/tokens 复制 token
+
+# 2. 把 generator.zip 权重上传到 HF Hub (一次性)
+huggingface-cli upload johnsonman/AI-Comics-Pro-weights \
+    networks/generator.zip \
+    --repo-type model
+
+# 3. 创建 HF Space (从当前仓库创建)
+huggingface-cli create-repo AI-Comics-Pro --repo-type space --space-sdk gradio
+huggingface-cli push AI-Comics-Pro \
+    --repo-type space \
+    --branch main
+# 打开 https://huggingface.co/spaces/johnsonman/AI-Comics-Pro 即可使用!
+```
+
+**或手动**：
+1. 访问 https://huggingface.co/spaces/new
+2. Space SDK 选 **Gradio**
+3. 点击 **File → Add Git → Add external Git**，填入本仓库 URL
+4. 硬选中 **T4 (free)** 或 CPU-basic
+5. 部署完成即可在线测试
+
+**文件说明**：
+- `spaces/app.py` — HF Spaces 入口（自动下载权重）
+- `spaces/requirements.txt` — PyTorch / rembg / Gradio 依赖
+- `spaces/spaces.yml` — 硬件配置
+
+### 方式五：Google Colab（零配置）
+
+最最简单 — 点击下面的 Colab badge：
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/johnsonman/AI-Comics-Pro/blob/main/colab_quickstart.ipynb)
+
+打开后：**Runtime → Run All** → 等最后一个 cell 输出 `Running on public URL: https://xxxx.gradio.live` → 点击那个 gradio.live 链接就能测试！
+
+> 💡 建议先启用 GPU：**Runtime → Change runtime type → Hardware accelerator → T4 GPU**
 
 ---
 
