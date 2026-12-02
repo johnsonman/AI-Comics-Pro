@@ -1,0 +1,9 @@
+_background_
+outChar2
+bubble2
+bubble3
+effect1
+character2
+outChar1
+bubble1
+character1

@@ -1,0 +1,6 @@
+_background_
+cut2
+bubble2
+cut3
+bubble1
+cut1

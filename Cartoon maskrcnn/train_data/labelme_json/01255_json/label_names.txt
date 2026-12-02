@@ -1,0 +1,4 @@
+_background_
+cut1
+outChar2
+outChar1

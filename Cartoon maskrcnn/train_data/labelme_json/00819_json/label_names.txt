@@ -1,0 +1,6 @@
+_background_
+cut1
+effect1
+character1
+effect2
+cut2

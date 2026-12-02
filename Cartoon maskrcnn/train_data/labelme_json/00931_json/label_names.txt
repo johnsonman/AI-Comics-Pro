@@ -1,0 +1,7 @@
+_background_
+outChar1
+bubble2
+effect1
+character1
+cut1
+bubble1

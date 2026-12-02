@@ -1,0 +1,49 @@
+# ─── 大文件/模型权重 ───
+*.pth
+*.pth.tar
+*.zip
+*.h5
+*.hdf5
+*.onnx
+*.pt
+*.ckpt
+*.pb
+*.tflite
+
+# ─── 训练/日志 ───
+__pycache__/
+*.pyc
+*.pyo
+*.ipynb_checkpoints/
+*.ipynb
+.tfevents.*
+logs/
+runs/
+wandb/
+.venv/
+venv/
+env/
+
+# ─── 输出/临时 ───
+temp_colorization/
+output*/
+static/temp_images/
+.cache/
+tmp_*.png
+temp_*.png
+._*  # macOS resource forks
+
+# ─── rembg / HuggingFace 本地模型缓存 ───
+.rembg/
+.clip/
+.models/
+~/.cache/huggingface/
+
+# ─── IDE / OS ───
+.vscode/
+.idea/
+.spyproject/
+*.swp
+.DS_Store
+Thumbs.db
+.env
