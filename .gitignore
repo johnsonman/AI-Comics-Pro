@@ -23,27 +23,42 @@ wandb/
 .venv/
 venv/
 env/
+.tmp_build/
 
-# ─── 输出/临时 ───
+# ─── 输出/临时/中间结果 ───
 temp_colorization/
 output*/
+output_*/
 static/temp_images/
 .cache/
 tmp_*.png
 temp_*.png
-._*  # macOS resource forks
 
 # ─── rembg / HuggingFace 本地模型缓存 ───
 .rembg/
 .clip/
 .models/
-~/.cache/huggingface/
+
+# ─── macOS 垃圾 ───
+._*
+.DS_Store
+Thumbs.db
+
+# ─── 测试中间结果（cut / mask / segmentation / txt）───
+Cartoon maskrcnn/test/cut/
+Cartoon maskrcnn/test/mask/
+Cartoon maskrcnn/test/segmentation/
+Cartoon maskrcnn/test/txt/
+Cartoon maskrcnn/train_data/
+Cartoon maskrcnn/cut_image_servers/
+
+# ─── 测试图片里的上色中间产物 ───
+*_colorized.png
+test/colorization/
 
 # ─── IDE / OS ───
 .vscode/
 .idea/
 .spyproject/
 *.swp
-.DS_Store
-Thumbs.db
 .env

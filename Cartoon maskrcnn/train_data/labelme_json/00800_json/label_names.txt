@@ -1,6 +1,0 @@
-_background_
-effect3
-effect2
-bubble1
-character1
-effect1

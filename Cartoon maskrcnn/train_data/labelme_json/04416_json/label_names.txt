@@ -1,6 +1,0 @@
-_background_
-character1
-character2
-effect1
-effect2
-outChar1

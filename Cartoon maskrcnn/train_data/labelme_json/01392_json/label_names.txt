@@ -1,4 +1,0 @@
-_background_
-outChar1
-effect1
-cut1

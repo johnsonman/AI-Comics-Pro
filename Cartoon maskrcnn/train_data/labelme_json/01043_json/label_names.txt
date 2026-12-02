@@ -1,9 +1,0 @@
-_background_
-outChar1
-bubble1
-cut4
-character1
-cut3
-cut2
-cut1
-character2
