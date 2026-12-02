@@ -24,10 +24,9 @@ Pipeline 架构：**分镜检测 → 双模型抠图 → 形态学补洞 → GAN
                                                    单独上色 + 合成
 ```
 
-| | | | |
+| ① 原始输入 | ② 分镜检测 | ③ 仅人物上色 | ④ 最终合成 |
 |:---:|:---:|:---:|:---:|
-| ① 原始输入 | ② 分镜检测 | ③ 人物 Mask | ④ 最终合成 |
-| <img src="docs/showcase/18_panels.jpg" width="140"> | <img src="docs/showcase/18_detections.jpg" width="140"> | <img src="docs/showcase/18_final_composite.jpg" width="140"> | <img src="docs/showcase/18_chars_only_colored.jpg" width="140"> |
+| <img src="docs/showcase/12_input.jpg" width="170"> | <img src="docs/showcase/12_detections.jpg" width="170"> | <img src="docs/showcase/12_chars_only_colored.jpg" width="170"> | <img src="docs/showcase/12_final_composite.jpg" width="170"> |
 
 ---
 
@@ -229,10 +228,26 @@ results = colorizer.colorize(...)
 
 ## 🖼️ 更多结果
 
-| 原图 | 独立人物 | 单独上色 | 最终合成 |
-|:---:|:---:|:---:|:---:|
-| <img src="Cartoon%20maskrcnn/images/test/12.jpg" width="110"> | <img src="docs/showcase/18_char00_raw.png" width="75"> | <img src="docs/showcase/18_char00_colored.png" width="75"> | <img src="docs/showcase/12_final_composite.jpg" width="110"> |
-| <img src="Cartoon%20maskrcnn/images/test/18.jpg" width="110"> | <img src="docs/showcase/18_char01_raw.png" width="75"> | <img src="docs/showcase/18_char01_colored.png" width="75"> | <img src="docs/showcase/18_final_composite.jpg" width="110"> |
+### Case #1 — 12.jpg（4 个人物，3 个分镜）
+
+从左到右：原图 → 独立抠出的 4 个人物（透明 PNG）→ 单独上色 → 最终合成。
+
+| 原图 | 人物 #1 | 人物 #2 | 人物 #3 | 人物 #4 |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/showcase/12_input.jpg" width="150"> | <img src="docs/showcase/12_char00_raw.png" width="90"> | <img src="docs/showcase/12_char01_raw.png" width="90"> | <img src="docs/showcase/12_char02_raw.png" width="90"> | <img src="docs/showcase/12_char03_raw.png" width="90"> |
+| | <img src="docs/showcase/12_char00_colored.png" width="90"> | <img src="docs/showcase/12_char01_colored.png" width="90"> | <img src="docs/showcase/12_char02_colored.png" width="90"> | <img src="docs/showcase/12_char03_colored.png" width="90"> |
+
+**合成对比**：
+- <img src="docs/showcase/12_whole_page_colored.jpg" width="150"> 整页上色
+- <img src="docs/showcase/12_chars_only_colored.jpg" width="150"> 仅人物上色
+- <img src="docs/showcase/12_final_composite.jpg" width="150"> 最终合成（推荐）
+
+### Case #2 — 10.jpg（2 个人物）
+
+| 原图 | 最终合成 |
+|:---:|:---:|
+| <img src="docs/showcase/10_input.jpg" width="180"> | <img src="docs/showcase/10_final_composite.jpg" width="180"> |
+| 独立人物 #1 | <img src="docs/showcase/10_char00_raw.png" width="90"> → <img src="docs/showcase/10_char00_colored.png" width="90"> |
 
 ---
 
